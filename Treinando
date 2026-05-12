@@ -1,0 +1,155 @@
+1° questão:
+let quantidade = parseInt(prompt("Quantidade de filmes: "));
+
+let totalMinutos = 0;
+let filmesLongos = 0;
+let maiorDuracao = 0;
+
+for (let i = 1; i <= quantidade; i++) {
+    let duracao = parseInt(prompt(`Duração do filme ${i}: `));
+    
+    totalMinutos += duracao;
+    
+    if (duracao > 120) {
+        filmesLongos++;
+    }
+    
+    if (duracao > maiorDuracao) {
+        maiorDuracao = duracao;
+    }
+}
+
+let media = totalMinutos / quantidade;
+
+let horas = parseInt(totalMinutos / 60);
+let minutos = totalMinutos % 60;
+
+console.log(``);
+console.log("tempo assistido:",horas,"h",minutos,"min");
+console.log("Filmes longos:",filmesLongos);
+console.log("Duração média:",media.toFixed(2), "minutos");
+console.log("Maior duração:",maiorDuracao,"minutos");
+
+
+
+
+
+
+
+
+
+
+
+
+
+2° questão:
+let total = 0;
+let quantidade = 0;
+let maisCaro = 0;
+
+while (true) {
+    let preco = parseFloat(prompt("Preço do produto: "));
+    
+    if (preco === 0) {
+        break;
+    }
+    
+    quantidade++;
+    total = total + preco;
+    
+    if (quantidade === 1) {
+        maisCaro = preco;
+    } else {
+        if (preco > maisCaro) {
+            maisCaro = preco;
+        }
+    }
+}
+if (quantidade === 0) {
+    console.log("");
+    console.log("Nenhum produto registrado.");
+} else {
+    console.log("");
+    console.log("Quantidade de produtos: ",quantidade);
+    console.log("Valor total: R$ ",total.toFixed(2));
+    console.log("Produto mais caro: R$ ",maisCaro.toFixed(2));
+}
+
+
+
+
+
+
+
+
+
+
+
+
+//3° questão:
+//LETRA A
+function calcularValorBase(minutos) {
+    if (minutos < 0) {
+        return -1;
+    }
+    
+    if (minutos <= 15) {
+        return 0;
+    } else if (minutos <= 60) {
+        return 8.0;
+    } else {
+        let excedente = minutos - 60;
+        let fracoes30 = parseInt(excedente / 30);
+        if (excedente % 30 !== 0) {
+            fracoes30++;
+        }
+        return 8.0 + (fracoes30 * 3.0);
+    }
+}
+
+//LETRA B
+function calcularValorFinal(minutos, cadastrado) {
+    let base = calcularValorBase(minutos);
+    
+    if (base === -1) {
+        return -1;  
+    }
+    
+    if (base === 0) {
+        return 0;  
+    }
+    
+    let comDesconto = base;
+    if (cadastrado === true) {
+        comDesconto = base * 0.8; 
+    }
+    
+    let valorFinal = comDesconto + 1.5;
+    return valorFinal;
+}
+
+//LETRA C 
+let minutos1 = parseInt(prompt("Tempo do veículo 1 (min): "));
+let cadastrado1 = prompt("Cliente cadastrado (true/false): ") === "true";
+
+let minutos2 = parseInt(prompt("Tempo do veículo 2 (min): "));
+let cadastrado2 = prompt("Cliente cadastrado (true/false): ") === "true";
+
+let minutos3 = parseInt(prompt("Tempo do veículo 3 (min): "));
+let cadastrado3 = prompt("Cliente cadastrado (true/false): ") === "true";
+console.log(""); 
+let valor1 = calcularValorFinal(minutos1, cadastrado1);
+
+let valor2 = calcularValorFinal(minutos2, cadastrado2);
+
+let valor3 = calcularValorFinal(minutos3, cadastrado3);
+
+console.log("Veículo 1: R$ ",valor1.toFixed(2));
+console.log("Veículo 2: R$ ",valor2.toFixed(2));
+console.log("Veículo 3: R$ ",valor3.toFixed(2));
+
+let faturamentoTotal = valor1 + valor2 + valor3;
+
+console.log(""); 
+console.log("Faturamento total: R$ ",faturamentoTotal.toFixed(2));
+
